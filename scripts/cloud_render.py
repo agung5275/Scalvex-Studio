@@ -53,6 +53,26 @@ def get_github_token() -> str:
     raise RuntimeError("GitHub token not found in git credential-manager.")
 
 
+class StripAuthRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Strip GitHub Bearer auth on 302 redirects to signed Azure Blob artifact URLs."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new_req is not None:
+            new_req.remove_header("Authorization")
+        return new_req
+
+
+def download_artifact_zip(url: str, token: str, dest: Path) -> None:
+    opener = urllib.request.build_opener(StripAuthRedirectHandler)
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "ScalvexCloudRender", "Authorization": f"Bearer {token}"},
+    )
+    with opener.open(req, timeout=180) as resp, open(dest, "wb") as f:
+        shutil.copyfileobj(resp, f)
+
+
 def gh_api(url: str, token: str):
     req = urllib.request.Request(
         url,
@@ -115,6 +135,7 @@ def main() -> None:
     if (STUDIO / "public" / "music").exists():
         add_targets.append("studio/public/music")
 
+    ep_targets: list[str] = []
     for ep in args.episodes:
         stem = episode_stem(ep)
         for cand in (
@@ -125,9 +146,11 @@ def main() -> None:
             STUDIO / "public" / "episodes" / stem,
         ):
             if cand.exists():
-                add_targets.append(str(cand.relative_to(ROOT)).replace("\\", "/"))
+                ep_targets.append(str(cand.relative_to(ROOT)).replace("\\", "/"))
 
     subprocess.run(["git", "add", *add_targets], cwd=ROOT, env=env, check=True)
+    if ep_targets:
+        subprocess.run(["git", "add", "-f", *ep_targets], cwd=ROOT, env=env, check=True)
     subprocess.run(
         ["git", "commit", "--allow-empty", "-m", f"Cloud render: {', '.join(args.episodes)}"],
         cwd=ROOT, env=env, check=True,
@@ -170,12 +193,7 @@ def main() -> None:
     arts = gh_api(f"https://api.github.com/repos/{args.repo}/actions/runs/{run_id}/artifacts", token)["artifacts"]
     for a in arts:
         zip_path = out_dir / f"{a['name']}.zip"
-        req = urllib.request.Request(
-            a["archive_download_url"],
-            headers={"User-Agent": "ScalvexCloudRender", "Authorization": f"Bearer {token}"},
-        )
-        with urllib.request.urlopen(req, timeout=180) as resp, open(zip_path, "wb") as f:
-            f.write(resp.read())
+        download_artifact_zip(a["archive_download_url"], token, zip_path)
         with zipfile.ZipFile(zip_path, "r") as zf:
             zf.extractall(out_dir)
         zip_path.unlink()
