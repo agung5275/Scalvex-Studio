@@ -15,10 +15,82 @@ import { Scalvex_19, SCALVEX19_DURATION } from "./episodes/Scalvex_19";
 import { Scalvex_20, SCALVEX20_DURATION } from "./episodes/Scalvex_20";
 import { Scalvex_21, SCALVEX21_DURATION } from "./episodes/Scalvex_21";
 import { Scalvex_22, SCALVEX22_DURATION } from "./episodes/Scalvex_22";
+import { Scalvex_23, SCALVEX23_DURATION } from "./episodes/Scalvex_23";
+import { Scalvex_24, SCALVEX24_DURATION } from "./episodes/Scalvex_24";
+import { Scalvex_25, SCALVEX25_DURATION } from "./episodes/Scalvex_25";
+import { Scalvex_26, SCALVEX26_DURATION } from "./episodes/Scalvex_26";
+import { Scalvex_27, SCALVEX27_DURATION } from "./episodes/Scalvex_27";
+import { Scalvex_28, SCALVEX28_DURATION } from "./episodes/Scalvex_28";
+import { Scalvex_29, SCALVEX29_DURATION } from "./episodes/Scalvex_29";
+import { Scalvex_30, SCALVEX30_DURATION } from "./episodes/Scalvex_30";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Scalvex30"
+        component={Scalvex_30}
+        durationInFrames={SCALVEX30_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Scalvex29"
+        component={Scalvex_29}
+        durationInFrames={SCALVEX29_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Scalvex28"
+        component={Scalvex_28}
+        durationInFrames={SCALVEX28_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Scalvex27"
+        component={Scalvex_27}
+        durationInFrames={SCALVEX27_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Scalvex26"
+        component={Scalvex_26}
+        durationInFrames={SCALVEX26_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Scalvex25"
+        component={Scalvex_25}
+        durationInFrames={SCALVEX25_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Scalvex24"
+        component={Scalvex_24}
+        durationInFrames={SCALVEX24_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Scalvex23"
+        component={Scalvex_23}
+        durationInFrames={SCALVEX23_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="Scalvex22"
         component={Scalvex_22}
