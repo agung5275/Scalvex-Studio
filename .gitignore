@@ -4,11 +4,11 @@ studio/node_modules/
 studio/.remotion/
 studio/tmp/
 studio/out/
-output/
-episodes/
+/output/
+/episodes/
 /vo/
-footage/
-references/
+/footage/
+/references/
 graphify-out/
 agent/
 .claude/
