@@ -1,6 +1,7 @@
 """Upload rendered Scalvex MP4 files to Google Drive with automatic 403 rate-limit backoff."""
 
 import argparse
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -9,9 +10,17 @@ DEFAULT_SCALVEX_DRIVE_PARENT = "1bU8GmlJ4kHkd3LgN1Ja7rfvysm7TN0zL"
 
 
 def upload_with_retry(file_path: Path, parent_id: str, max_retries: int = 5) -> str:
+    gdrive_bin = shutil.which("gdrive") or "gdrive"
+    use_shell = gdrive_bin.lower().endswith((".cmd", ".bat"))
+    cmd = (
+        f'"{gdrive_bin}" mutate upload "{file_path}" --parent "{parent_id}"'
+        if use_shell
+        else [gdrive_bin, "mutate", "upload", str(file_path), "--parent", parent_id]
+    )
     for attempt in range(1, max_retries + 1):
         res = subprocess.run(
-            ["gdrive", "mutate", "upload", str(file_path), "--parent", parent_id],
+            cmd,
+            shell=use_shell,
             capture_output=True, text=True, encoding="utf-8", errors="replace",
         )
         out = (res.stdout or "") + "\n" + (res.stderr or "")
