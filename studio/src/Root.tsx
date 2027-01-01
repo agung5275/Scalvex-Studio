@@ -26,10 +26,28 @@ import { Scalvex_30, SCALVEX30_DURATION } from "./episodes/Scalvex_30";
 import { Scalvex_31, SCALVEX31_DURATION } from "./episodes/Scalvex_31";
 import { Scalvex_32, SCALVEX32_DURATION } from "./episodes/Scalvex_32";
 import { Scalvex_33, SCALVEX33_DURATION } from "./episodes/Scalvex_33";
+import { Scalvex_34, SCALVEX34_DURATION } from "./episodes/Scalvex_34";
+import { Scalvex_35, SCALVEX35_DURATION } from "./episodes/Scalvex_35";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Scalvex35"
+        component={Scalvex_35}
+        durationInFrames={SCALVEX35_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Scalvex34"
+        component={Scalvex_34}
+        durationInFrames={SCALVEX34_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="Scalvex33"
         component={Scalvex_33}
